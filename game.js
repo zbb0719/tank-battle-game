@@ -706,5 +706,6 @@ document.addEventListener('keydown', (e) => {
 // ============================================
 // 初始化
 // ============================================
+loadLevel(1);
 showOverlay('坦克大战', '按空格键或点击下方按钮开始游戏', '开始游戏');
 requestAnimationFrame(gameLoop);
