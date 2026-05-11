@@ -310,7 +310,11 @@ class Tank {
         nx = clamp(nx, this.width/2, CANVAS_SIZE - this.width/2);
         ny = clamp(ny, this.height/2, CANVAS_SIZE - this.height/2);
 
-        if (this.canMoveTo(nx, ny)) {
+        const canMove = this.canMoveTo(nx, ny);
+        if (this.type === 'player' && game.frameCount % 60 === 0) {
+            console.log('Player move try:', dir, 'pos:', nx, ny, 'canMove:', canMove);
+        }
+        if (canMove) {
             this.x = nx;
             this.y = ny;
             this.trackAnim += 0.3;
@@ -512,6 +516,7 @@ function hideOverlay() {
 }
 
 function startGame() {
+    console.log('Game started!');
     game.score = 0;
     game.lives = 3;
     game.level = 1;
@@ -524,6 +529,7 @@ function startGame() {
     respawnPlayer();
     updateUI();
     hideOverlay();
+    console.log('Player spawned at:', player.x, player.y);
 }
 
 function nextLevel() {
@@ -618,6 +624,8 @@ function gameLoop() {
             if (game.frameCount % 20 === 0) {
                 player.shoot();
             }
+        } else {
+            console.log('Player not ready:', player);
         }
 
         // 生成敌人
