@@ -609,14 +609,14 @@ function gameLoop() {
         // 玩家输入
         if (player && player.active) {
             let moved = false;
-            if (keys['ArrowUp'] || keys['w'] || keys['W']) { player.move(DIR.UP); moved = true; }
-            else if (keys['ArrowDown'] || keys['s'] || keys['S']) { player.move(DIR.DOWN); moved = true; }
-            else if (keys['ArrowLeft'] || keys['a'] || keys['A']) { player.move(DIR.LEFT); moved = true; }
-            else if (keys['ArrowRight'] || keys['d'] || keys['D']) { player.move(DIR.RIGHT); moved = true; }
+            if (keys['ArrowUp'] || keys['w'] || keys['W'] || touchDir === 'up') { player.move(DIR.UP); moved = true; }
+            else if (keys['ArrowDown'] || keys['s'] || keys['S'] || touchDir === 'down') { player.move(DIR.DOWN); moved = true; }
+            else if (keys['ArrowLeft'] || keys['a'] || keys['A'] || touchDir === 'left') { player.move(DIR.LEFT); moved = true; }
+            else if (keys['ArrowRight'] || keys['d'] || keys['D'] || touchDir === 'right') { player.move(DIR.RIGHT); moved = true; }
 
-            if (keys[' ']) {
+            // 自动开火
+            if (game.frameCount % 20 === 0) {
                 player.shoot();
-                keys[' '] = false;
             }
         }
 
@@ -696,7 +696,7 @@ document.getElementById('startBtn').addEventListener('click', () => {
     startGame();
 });
 
-// 空格键开始游戏
+// 空格键开始游戏（桌面端）
 document.addEventListener('keydown', (e) => {
     if (e.key === ' ' && game.state !== 'playing') {
         startGame();
@@ -704,8 +704,55 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ============================================
+// 触摸控制
+// ============================================
+let touchDir = null;
+
+const touchBtns = document.querySelectorAll('.touch-btn[data-dir]');
+touchBtns.forEach(btn => {
+    const dir = btn.dataset.dir;
+
+    const start = (e) => {
+        e.preventDefault();
+        touchDir = dir;
+        btn.style.background = '#f0c040';
+        btn.style.color = '#1a1a2e';
+    };
+
+    const end = (e) => {
+        e.preventDefault();
+        if (touchDir === dir) touchDir = null;
+        btn.style.background = '';
+        btn.style.color = '';
+    };
+
+    btn.addEventListener('touchstart', start, { passive: false });
+    btn.addEventListener('touchend', end, { passive: false });
+    btn.addEventListener('touchcancel', end, { passive: false });
+    btn.addEventListener('mousedown', start);
+    btn.addEventListener('mouseup', end);
+    btn.addEventListener('mouseleave', end);
+});
+
+const pauseBtn = document.querySelector('.touch-pause');
+if (pauseBtn) {
+    pauseBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        if (game.state === 'playing') {
+            game.paused = !game.paused;
+        }
+    }, { passive: false });
+    pauseBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (game.state === 'playing') {
+            game.paused = !game.paused;
+        }
+    });
+}
+
+// ============================================
 // 初始化
 // ============================================
 loadLevel(1);
-showOverlay('坦克大战', '按空格键或点击下方按钮开始游戏', '开始游戏');
+showOverlay('坦克大战', '点击下方按钮开始游戏', '开始游戏');
 requestAnimationFrame(gameLoop);
