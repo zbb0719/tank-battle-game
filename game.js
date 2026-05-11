@@ -475,7 +475,7 @@ function loadLevel(lvl) {
 }
 
 function respawnPlayer() {
-    player = new Tank(TILE_SIZE * 10, CANVAS_SIZE - TILE_SIZE * 2, DIR.UP, 'player');
+    player = new Tank(TILE_SIZE * 10, CANVAS_SIZE - TILE_SIZE * 3, DIR.UP, 'player');
 }
 
 function spawnEnemy() {
