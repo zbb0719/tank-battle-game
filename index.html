@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战 - Tank Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>坦克大战</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span class="label">分数</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">生命</span>
+                    <span id="lives">3</span>
+                </div>
+                <div class="stat">
+                    <span class="label">敌人</span>
+                    <span id="enemies">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">关卡</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="520" height="520"></canvas>
+        <div class="controls">
+            <div class="control-group">
+                <div class="keys">
+                    <div class="key-row">
+                        <div class="key" data-key="ArrowUp">↑</div>
+                    </div>
+                    <div class="key-row">
+                        <div class="key" data-key="ArrowLeft">←</div>
+                        <div class="key" data-key="ArrowDown">↓</div>
+                        <div class="key" data-key="ArrowRight">→</div>
+                    </div>
+                </div>
+                <p>移动</p>
+            </div>
+            <div class="control-group">
+                <div class="key large">空格</div>
+                <p>射击</p>
+            </div>
+            <div class="control-group">
+                <div class="key large">P</div>
+                <p>暂停</p>
+            </div>
+        </div>
+        <div id="overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="overlay-title">游戏开始</h2>
+                <p id="overlay-text">按空格键或点击按钮开始</p>
+                <button id="startBtn">开始游戏</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
